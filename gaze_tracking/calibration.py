@@ -24,6 +24,8 @@ class Calibration(object):
         Argument:
             side: Indicates whether it's the left eye (0) or the right eye (1)
         """
+        if len(self.thresholds_left) == 0:
+            return 0
         if side == 0:
             return int(sum(self.thresholds_left) / len(self.thresholds_left))
         elif side == 1:
@@ -69,9 +71,10 @@ class Calibration(object):
             eye_frame (numpy.ndarray): Frame of the eye
             side: Indicates whether it's the left eye (0) or the right eye (1)
         """
-        threshold = self.find_best_threshold(eye_frame)
+        if eye_frame.size != 0:
+            threshold = self.find_best_threshold(eye_frame)
 
-        if side == 0:
-            self.thresholds_left.append(threshold)
-        elif side == 1:
-            self.thresholds_right.append(threshold)
+            if side == 0:
+                self.thresholds_left.append(threshold)
+            elif side == 1:
+                self.thresholds_right.append(threshold)

@@ -27,6 +27,8 @@ class Pupil(object):
         Returns:
             A frame with a single element representing the iris
         """
+        if eye_frame.size == 0: 
+            return
         kernel = np.ones((3, 3), np.uint8)
         new_frame = cv2.bilateralFilter(eye_frame, 10, 15, 15)
         new_frame = cv2.erode(new_frame, kernel, iterations=3)
